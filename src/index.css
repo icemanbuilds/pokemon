@@ -34,61 +34,53 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 6px);
 
-  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
-  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-hand: "Caveat", "Segoe Script", cursive;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
 }
 
 :root {
   color-scheme: light;
-  --radius: 1.2rem;
+  --radius: 10px;
 
-  --background: #f7efdb;
-  --foreground: #1b2433;
-  --card: #fffaf0;
-  --card-foreground: #1b2433;
-  --popover: #fffaf0;
-  --popover-foreground: #1b2433;
-  --primary: #f0b64b;
-  --primary-foreground: #22180a;
-  --secondary: #ece0c6;
-  --secondary-foreground: #1b2433;
-  --muted: #efe5cf;
-  --muted-foreground: #5f6a73;
-  --accent: #dcebf0;
-  --accent-foreground: #14364d;
-  --destructive: #b8384f;
-  --border: rgba(27, 36, 51, 0.16);
-  --input: rgba(27, 36, 51, 0.18);
-  --ring: #c98a24;
+  /* Handheld RPG palette */
+  --box: #fbfaf3;
+  --box-2: #eef0f6;
+  --box-ink: #262a40;
+  --box-ink-2: #4b5172;
+  --box-ink-3: #767c9c;
+  --box-edge: #2e3452;
+  --box-rim: #7f96cf;
+  --gold: #f8c850;
+  --gold-deep: #c58a12;
+  --red: #e0483e;
+  --sky: #5fa8f0;
 
-  --gold: #e3a63a;
-  --gold-bright: #ffe3a4;
-  --gold-deep: #a86f14;
-  --gold-line: rgba(168, 111, 20, 0.45);
+  --background: #1d2340;
+  --foreground: #2e3452;
+  --card: #fbfaf3;
+  --card-foreground: #262a40;
+  --popover: #fbfaf3;
+  --popover-foreground: #262a40;
+  --primary: #2e3452;
+  --primary-foreground: #fbfaf3;
+  --secondary: #e7eaf3;
+  --secondary-foreground: #262a40;
+  --muted: #e7eaf3;
+  --muted-foreground: #4b5172;
+  --accent: #dfe6f7;
+  --accent-foreground: #262a40;
+  --destructive: #e0483e;
+  --border: rgba(46, 52, 82, 0.25);
+  --input: rgba(46, 52, 82, 0.35);
+  --ring: #f8c850;
 
-  /* Paper and ink */
-  --paper: #fbf3e2;
-  --paper-2: #f5e8cd;
-  --paper-3: #eddcba;
-  --paper-line: rgba(27, 36, 51, 0.14);
-  --paper-line-strong: rgba(27, 36, 51, 0.28);
-  --ink: #1b2433;
-  --ink-2: #4a5468;
-  --ink-3: #75808f;
-  --berry: #b8502c;
-
-  /* Bridge tokens used by the installed EasyUI parts */
-  --surface: #fffaf0;
-  --surface-raised: #fffdf6;
-  --surface-hover: #f4e9d2;
-  --text-primary: #1b2433;
-  --text-secondary: #4a5468;
-  --text-muted: #75808f;
-  --border-hover: rgba(27, 36, 51, 0.34);
-  --indicator-active: #e3a63a;
-  --shadow-elevated: 0 40px 90px -50px rgba(40, 52, 48, 0.55);
+  --surface: #fbfaf3;
+  --surface-raised: #ffffff;
+  --text-primary: #262a40;
+  --text-secondary: #4b5172;
+  --text-muted: #767c9c;
+  --border-hover: rgba(46, 52, 82, 0.45);
+  --indicator-active: #f8c850;
 }
 
 @layer base {
@@ -101,17 +93,17 @@
   }
   body {
     background-color: var(--background);
-    color: var(--foreground);
+    color: var(--box-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: rgba(227, 166, 58, 0.32);
-    color: #1b2433;
+    background: #f8c850;
+    color: #262a40;
   }
   :focus-visible {
-    outline: 2px solid rgba(201, 138, 36, 0.8);
+    outline: 3px solid #f8c850;
     outline-offset: 3px;
   }
 }
