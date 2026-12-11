@@ -34,8 +34,8 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 6px);
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+  --font-sans: "Hedvig Letters Serif", Georgia, serif;
+  --font-display: "Sentient", Georgia, serif;
 }
 
 :root {

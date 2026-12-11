@@ -18,7 +18,7 @@ export function GameMedia({ media, title }: { media: Media; title: string }) {
       <div className="media-stage">
         {playing ? (
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${media.video}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+            src={`https://www.youtube-nocookie.com/embed/${media.video}?start=${media.start}&autoplay=1&rel=0&modestbranding=1&playsinline=1`}
             title={`${title}: ${media.videoTitle}`}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
@@ -41,7 +41,7 @@ export function GameMedia({ media, title }: { media: Media; title: string }) {
                 <Play className="size-5 translate-x-px" fill="currentColor" />
               </span>
               <span>
-                <span className="media-play-label">Watch</span>
+                <span className="media-play-label">Watch gameplay</span>
                 {media.videoTitle}
               </span>
             </button>
