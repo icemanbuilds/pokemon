@@ -35,7 +35,7 @@ export function Hero({ onView }: HeroProps) {
     <header className="hero">
       <div className="hero-art">
         <img
-          src="/art/hero-journey.png"
+          src={`${import.meta.env.BASE_URL}art/hero-journey.png`}
           alt=""
           aria-hidden="true"
           fetchPriority="high"
