@@ -80,9 +80,9 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen">
-      <div className="page-glow" aria-hidden="true" />
+      <div className="page-glow" data-view={view} aria-hidden="true" />
 
-      <Hero />
+      <Hero onView={setView} />
 
       <Toolbar
         query={query}
@@ -119,19 +119,22 @@ export default function App() {
         </motion.main>
       </AnimatePresence>
 
-      <footer className="border-t border-white/[0.06]">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-6 px-6 py-10 sm:flex-row sm:items-end sm:justify-between">
+      <footer className="page-footer">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-6 px-5 py-10 sm:flex-row sm:items-end sm:justify-between sm:px-6">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-              PKMN / Archive
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--ink-3)]">
+              PKMN / Field Guide
             </p>
-            <p className="mt-2 max-w-md text-[11.5px] leading-relaxed text-muted-foreground">
+            <p className="mt-2 max-w-md text-[11.5px] leading-relaxed text-[var(--ink-2)]">
               An unofficial fan index of {pokemonCount + 1} titles that shipped through the same
               Switch archive, plus one stray. Artwork is drawn in the browser; nothing is scraped
               and no downloads are hosted.
             </p>
+            <p className="hand mt-3 rotate-[-1deg] text-[20px] leading-none text-[var(--berry)]">
+              thanks for wandering
+            </p>
           </div>
-          <div className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+          <div className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ink-3)]">
             <span>{yearSpan[0]} to {yearSpan[1]}</span>
             <span>{branches.length} branches</span>
             <span>Built with React + EasyUI</span>

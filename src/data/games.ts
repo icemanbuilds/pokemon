@@ -9,6 +9,8 @@ export interface Branch {
   /** Soft halo colour for glows and rails. */
   glow: string
   /** Year the branch leaves the mainline spine. */
+  /** Deep variant for text and dots on paper. */
+  ink: string
   forkYear: number
   forkFrom: string
   /** Column index in the desktop tree (0 is the golden spine). */
@@ -22,6 +24,7 @@ export const branches: Branch[] = [
     short: 'Mainline',
     blurb: 'Creature collecting, gyms and a new region. The golden run the other lines fork from.',
     color: '#f6c76a',
+    ink: '#a86f14',
     glow: 'rgba(246, 199, 106, 0.55)',
     forkYear: 2018,
     forkFrom: 'the series itself',
@@ -33,6 +36,7 @@ export const branches: Branch[] = [
     short: 'Legends',
     blurb: 'Period pieces and real-time battles. Same world, older or faster.',
     color: '#b49bff',
+    ink: '#6d57c9',
     glow: 'rgba(180, 155, 255, 0.5)',
     forkYear: 2022,
     forkFrom: 'Scarlet / Violet',
@@ -44,6 +48,7 @@ export const branches: Branch[] = [
     short: 'Side',
     blurb: 'Game Freak off the leash: small ideas built as full games.',
     color: '#ff8a5c',
+    ink: '#b8502c',
     glow: 'rgba(255, 138, 92, 0.5)',
     forkYear: 2019,
     forkFrom: 'Sword / Shield',
@@ -55,6 +60,7 @@ export const branches: Branch[] = [
     short: 'Snap',
     blurb: 'No battles. A camera, a safari and a region worth photographing.',
     color: '#46d6e6',
+    ink: '#167d78',
     glow: 'rgba(70, 214, 230, 0.5)',
     forkYear: 2021,
     forkFrom: 'Brilliant Diamond',
@@ -66,6 +72,7 @@ export const branches: Branch[] = [
     short: 'Stray',
     blurb: 'Filed in the same archive, nowhere near the same universe.',
     color: '#ff6f9c',
+    ink: '#b23356',
     glow: 'rgba(255, 111, 156, 0.45)',
     forkYear: 2022,
     forkFrom: 'Scarlet / Violet',
@@ -77,6 +84,7 @@ export const branches: Branch[] = [
     short: 'Cozy',
     blurb: 'Building, growing and living with the creatures instead of fighting them.',
     color: '#79e0a3',
+    ink: '#3f7f36',
     glow: 'rgba(121, 224, 163, 0.5)',
     forkYear: 2022,
     forkFrom: 'Scarlet / Violet',
@@ -116,6 +124,9 @@ export interface Game {
   tags: string[]
   branch: BranchId
   remake?: boolean
+  quip: string
+  hook: string
+  bestFor: string
   story: string
   scene: SceneKind
   creature: CreatureKind
@@ -126,6 +137,9 @@ export interface Game {
 export const games: Game[] = [
   {
     id: 'pokopia',
+    quip: 'a garden you can move into',
+    hook: 'The town keeps growing after the credits.',
+    bestFor: 'Cozy players who open a game to breathe.',
     title: 'Pokémon Pokopia',
     year: 2026,
     posted: 'October 2026',
@@ -153,6 +167,9 @@ export const games: Game[] = [
   },
   {
     id: 'za',
+    quip: 'Lumiose, but with parkour',
+    hook: 'The whole city is the battle map.',
+    bestFor: 'Anyone who wanted X and Y to grow up.',
     title: 'Pokémon Legends: Z-A',
     year: 2025,
     posted: 'October 2025',
@@ -181,6 +198,9 @@ export const games: Game[] = [
   },
   {
     id: 'nadia',
+    quip: 'not a Pokémon, we checked',
+    hook: 'Every archive has one drawer you do not open.',
+    bestFor: 'Curiosity, filed under stray.',
     title: 'Treasure of Nadia',
     year: 2024,
     posted: 'August 2024',
@@ -208,6 +228,9 @@ export const games: Game[] = [
   },
   {
     id: 'sv',
+    quip: 'three stories, one bicycle',
+    hook: 'Pick a direction. The credits can wait.',
+    bestFor: 'Players who like a region-sized to-do list.',
     title: 'Pokémon Scarlet / Violet',
     year: 2022,
     posted: 'November 2022',
@@ -235,6 +258,9 @@ export const games: Game[] = [
   },
   {
     id: 'arceus',
+    quip: 'throw hands, then throw balls',
+    hook: 'Centuries early, catching on foot.',
+    bestFor: 'Anyone who ever wanted to dodge a Pokémon.',
     title: 'Pokémon Legends: Arceus',
     year: 2022,
     posted: 'January 2022',
@@ -263,6 +289,9 @@ export const games: Game[] = [
   },
   {
     id: 'bdsp',
+    quip: 'the same Sinnoh, smaller shoes',
+    hook: 'Nostalgia, rebuilt to scale.',
+    bestFor: 'Sinnoh loyalists and underground diggers.',
     title: 'Brilliant Diamond / Shining Pearl',
     year: 2021,
     posted: 'November 2021',
@@ -291,6 +320,9 @@ export const games: Game[] = [
   },
   {
     id: 'snap',
+    quip: 'no battles, all vibes',
+    hook: 'The best shot is the one you wait for.',
+    bestFor: 'Photographers and patient observers.',
     title: 'New Pokémon Snap',
     year: 2021,
     posted: 'May 2021',
@@ -318,6 +350,9 @@ export const games: Game[] = [
   },
   {
     id: 'little',
+    quip: 'one town, one very long night',
+    hook: 'The entire war happens inside one head.',
+    bestFor: 'Players who like small games with big arguments.',
     title: 'Little Town Hero',
     year: 2019,
     posted: 'July 2020',
@@ -345,6 +380,9 @@ export const games: Game[] = [
   },
   {
     id: 'swsh',
+    quip: 'stadium rock, giant sheep',
+    hook: 'Ten thousand fans, one enormous sheep.',
+    bestFor: 'Gym-challenge romantics.',
     title: 'Pokémon Sword / Shield',
     year: 2019,
     posted: 'February 2021',
@@ -372,6 +410,9 @@ export const games: Game[] = [
   },
   {
     id: 'letsgo',
+    quip: 'Kanto, but it hugs back',
+    hook: 'Your partner rides on your shoulder. Obviously.',
+    bestFor: 'First-timers and nostalgia trips.',
     title: "Let's Go, Pikachu / Eevee",
     year: 2018,
     posted: 'February 2021',
